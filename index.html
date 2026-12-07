@@ -261,7 +261,7 @@
       background:none;
     }
 
-    .anecdote{
+    .question{
       background:none;
       border:none;
       padding:8px 0 12px;
@@ -453,7 +453,7 @@
         padding: 8px 28px 18px;
       }
 
-      .anecdote{
+      .question{
         font-size: 21px;
       }
       .indice{ font-size: 18px; }
@@ -547,7 +547,7 @@
         padding: 6px 20px 16px;
       }
 
-      .anecdote{
+      .question{
         font-size: 20px;
         padding: 6px 0 10px;
       }
@@ -625,7 +625,7 @@
         font-size: 40px;
       }
 
-      .anecdote{
+      .question{
         font-size: 18px;
       }
       .indice{ font-size: 16px; }
@@ -664,7 +664,7 @@
       </div>
 
       <div class="modal-body">
-        <div class="anecdote" id="anecdote"></div>
+        <div class="question" id="question"></div>
         <!-- Indice (à la place du nom du jeu) -->
         <div class="indice" id="indiceBox">Indice : <span id="indice"></span></div>
 
@@ -718,7 +718,7 @@
     /*****************************************************************
      * 24 JOURS — même modèle que l'an dernier, avec 3 champs en plus :
      *   jeu     : nom du mini-jeu (nouveau)
-     *   anecdote: la consigne / question (comme avant)
+     *   question: la question posée
      *   media   : ce qu'on montre AVANT de répondre (nouveau, facultatif)
      *             { type:"image" | "audio" | "video" | "youtube", src:"…" }
      *   choix   : liste de réponses perso (nouveau, facultatif)
@@ -731,7 +731,7 @@
         day: 1,
         jeu: "La chanson préférée",
         indice: "Le lundi, je suis en réunion, mais le samedi, j'ai d'autres compagnons à sabots. Qui suis-je ?", // phrase d'indice affichée en haut
-        anecdote: "C’est la chanson préférée d’un membre de l’équipe. Saurez-vous deviner de qui ?",
+        question: "C’est la chanson préférée d’un membre de l’équipe. Saurez-vous deviner de qui ?",
         media: { type:"image", src:"indice_jour-6.jpg" },
         answer: "David",
         video: "video/jour-6.mp4"
@@ -740,7 +740,7 @@
         day: 2,
         jeu: "Qui est le bébé ?",
         indice: "Pour moi, un bon dossier commence toujours par une bonne adresse", // phrase d'indice affichée en haut
-        anecdote: "Il a bien grandi depuis… et il travaille désormais parmi nous ! Qui se cache derrière ce bébé ?",
+        question: "Il a bien grandi depuis… et il travaille désormais parmi nous ! Qui se cache derrière ce bébé ?",
         media: { type:"image", src:"indice_jour-2.jpg" },
         answer: "Eliott",
         video: "video/jour-2.mp4"
@@ -749,7 +749,7 @@
         day: 3,
         jeu: "GeoGuessr",
         indice: "Je suis au bureau de Londres", // phrase d'indice affichée en haut
-        anecdote: "Un membre de l’équipe s’est envolé pour le Kenya. Qui est-ce ?", // lieu à adapter
+        question: "Un membre de l’équipe s’est envolé pour le Kenya. Qui est-ce ?", // lieu à adapter
         media: { type:"image", src:"indice_jour-1.jpg" },
         answer: "Allone", // à compléter
         video: "video/jour-1.mp4",
@@ -759,7 +759,7 @@
         day: 4,
         jeu: "Le talent caché",
         indice: "Pour fêter un gros closing, il faudrait ouvrir mon prénom", // phrase d'indice affichée en haut
-        anecdote: "L’un.e d'entre nous cache bien son jeu… À qui appartient ce talent caché ?",
+        question: "L’un.e d'entre nous cache bien son jeu… À qui appartient ce talent caché ?",
         media: { type:"image", src:"indice_jour-3.jpg" },
         answer: "Balthazar",
         video: "video/jour-3.mp4",
@@ -769,7 +769,7 @@
         day: 5,
         jeu: "Le look d’ado",
         indice: "Chez Cambon, nous sommes deux avec le même prénom", // phrase d'indice affichée en haut
-        anecdote: "Qui est cet ado ?",
+        question: "Qui est cet ado ?",
         media: { type:"image", src:"indice_jour-4.jpg" },
         answer: "Alexandre A.",
         video: "video/jour-4.mp4"
@@ -778,7 +778,7 @@
         day: 6,
         jeu: "Le film préféré",
         indice: "Je pourrais réciter la liste des courtiers de France les yeux fermés", // phrase d'indice affichée en haut
-        anecdote: "C’est le film préféré d’un membre de l’équipe. Saurez-vous deviner de qui ?",
+        question: "C’est le film préféré d’un membre de l’équipe. Saurez-vous deviner de qui ?",
         media: { type:"image", src:"indice_jour 5.jpg" },
         answer: "Guillaume E.",
         video: "video/jour-5.mp4"
@@ -787,7 +787,7 @@
         day: 7,
         jeu: "Le talent caché",
         indice: "Tous les chemins mènent à Rome… à condition de monter jusqu'en haut", // phrase d'indice affichée en haut
-        anecdote: "L’un.e d'entre nous cache bien son jeu… À qui appartient ce talent caché ?",
+        question: "L’un.e d'entre nous cache bien son jeu… À qui appartient ce talent caché ?",
         media: { type:"image", src:"indice_jour-7.jpg" },
         answer: "Romain",
         video: "video/jour-7.mp4",
@@ -796,36 +796,36 @@
       {
         day: 8,
         jeu: "Qui est le bébé ?",
-        indice: "", // phrase d'indice affichée en haut
-        anecdote: "Ce bébé est devenu l’un de tes collègues. Sauras-tu le reconnaître ?",
-        media: { type:"image", src:"jeux/jour-8-bebe.jpg" },
-        answer: "", // à compléter
-        video: ""
+        indice: "J'adore le golf !", // phrase d'indice affichée en haut
+        question: "Il a bien grandi depuis… et il travaille désormais parmi nous ! Qui se cache derrière ce bébé ?",
+        media: { type:"image", src:"jour-8.jpg" },
+        answer: "Pierre Bontemps", // à compléter
+        video: "video/jour-8.mp4"
       },
       {
         day: 9,
-        jeu: "Le talent caché",
-        indice: "", // phrase d'indice affichée en haut
-        anecdote: "L’un de tes collègues cache bien son jeu… À qui appartient ce talent ?",
-        media: { type:"image", src:"jeux/jour-9-talent.jpg" },
-        answer: "", // à compléter
-        video: "",
-        revelation: "" // anecdote affichée sous la vidéo : écris-la entre les guillemets
+        jeu: "GeoGuessr",
+        indice: "Pourquoi je ne panique jamais ? Parce que je reste de marbre.", // phrase d'indice affichée en haut
+        question: "Un membre de l’équipe a rencontré une star de la F1 au Mozambique. Qui est-ce ?",
+        media: { type:"image", src:"jour-9.jpg" },
+        answer: "Pierre du Boucheron", // à compléter
+        video: "video/jour-9.mp4",
+        revelation: "J'ai croisé Lewis Hamilton sur une île paradisiaque au Mozambique !" // anecdote affichée sous la vidéo : écris-la entre les guillemets
       },
       {
         day: 10,
         jeu: "Le film préféré",
-        indice: "", // phrase d'indice affichée en haut
-        anecdote: "C’est le film préféré de l’un de tes collègues. Sauras-tu deviner de qui ?",
-        media: { type:"image", src:"jeux/jour-10-film.jpg" },
-        answer: "", // à compléter
-        video: ""
+        indice: "Je suis dans le bureau FIG et mon prénom est écrit sur certains dictionnaires.", // phrase d'indice affichée en haut
+        question: "C’est le film préféré d’un membre de l’équipe. Saurez-vous deviner de qui ?",
+        media: { type:"image", src:"jour-10.jpg" },
+        answer: "Nathan", // à compléter
+        video: "video/jour-10.mp4"
       },
       {
         day: 11,
         jeu: "Le look d’ado",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "Ce look d’ado appartient à l’un de tes collègues. Qui est-ce ?",
+        question: "Ce look d’ado appartient à l’un de tes collègues. Qui est-ce ?",
         media: { type:"image", src:"jeux/jour-11-ado.jpg" },
         answer: "", // à compléter
         video: ""
@@ -834,7 +834,7 @@
         day: 12,
         jeu: "La chanson préférée",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "Écoute cet extrait : c’est la chanson préférée de quel collègue ?",
+        question: "Écoute cet extrait : c’est la chanson préférée de quel collègue ?",
         media: { type:"audio", src:"jeux/jour-12-chanson.mp3" },
         answer: "", // à compléter
         video: ""
@@ -843,7 +843,7 @@
         day: 13,
         jeu: "GeoGuessr",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "Qui est allé à Lisbonne ?", // lieu à adapter
+        question: "Qui est allé à Lisbonne ?", // lieu à adapter
         media: { type:"image", src:"jeux/jour-13-geoguessr.jpg" },
         answer: "", // à compléter
         video: ""
@@ -852,7 +852,7 @@
         day: 14,
         jeu: "Qui est le bébé ?",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "Ce bébé est devenu l’un de tes collègues. Sauras-tu le reconnaître ?",
+        question: "Ce bébé est devenu l’un de tes collègues. Sauras-tu le reconnaître ?",
         media: { type:"image", src:"jeux/jour-14-bebe.jpg" },
         answer: "", // à compléter
         video: ""
@@ -861,7 +861,7 @@
         day: 15,
         jeu: "Le film préféré",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "C’est le film préféré de l’un de tes collègues. Sauras-tu deviner de qui ?",
+        question: "C’est le film préféré de l’un de tes collègues. Sauras-tu deviner de qui ?",
         media: { type:"image", src:"jeux/jour-15-film.jpg" },
         answer: "", // à compléter
         video: ""
@@ -870,7 +870,7 @@
         day: 16,
         jeu: "Le talent caché",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "L’un de tes collègues cache bien son jeu… À qui appartient ce talent ?",
+        question: "L’un de tes collègues cache bien son jeu… À qui appartient ce talent ?",
         media: { type:"image", src:"jeux/jour-16-talent.jpg" },
         answer: "", // à compléter
         video: "",
@@ -880,7 +880,7 @@
         day: 17,
         jeu: "Le look d’ado",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "Ce look d’ado appartient à l’un de tes collègues. Qui est-ce ?",
+        question: "Ce look d’ado appartient à l’un de tes collègues. Qui est-ce ?",
         media: { type:"image", src:"jeux/jour-17-ado.jpg" },
         answer: "", // à compléter
         video: ""
@@ -889,7 +889,7 @@
         day: 18,
         jeu: "La chanson préférée",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "Écoute cet extrait : c’est la chanson préférée de quel collègue ?",
+        question: "Écoute cet extrait : c’est la chanson préférée de quel collègue ?",
         media: { type:"audio", src:"jeux/jour-18-chanson.mp3" },
         answer: "", // à compléter
         video: ""
@@ -898,7 +898,7 @@
         day: 19,
         jeu: "GeoGuessr",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "Qui est allé à Lisbonne ?", // lieu à adapter
+        question: "Qui est allé à Lisbonne ?", // lieu à adapter
         media: { type:"image", src:"jeux/jour-19-geoguessr.jpg" },
         answer: "", // à compléter
         video: ""
@@ -907,7 +907,7 @@
         day: 20,
         jeu: "Qui est le bébé ?",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "Ce bébé est devenu l’un de tes collègues. Sauras-tu le reconnaître ?",
+        question: "Ce bébé est devenu l’un de tes collègues. Sauras-tu le reconnaître ?",
         media: { type:"image", src:"jeux/jour-20-bebe.jpg" },
         answer: "", // à compléter
         video: ""
@@ -916,7 +916,7 @@
         day: 21,
         jeu: "Le talent caché",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "L’un de tes collègues cache bien son jeu… À qui appartient ce talent ?",
+        question: "L’un de tes collègues cache bien son jeu… À qui appartient ce talent ?",
         media: { type:"image", src:"jeux/jour-21-talent.jpg" },
         answer: "", // à compléter
         video: "",
@@ -926,7 +926,7 @@
         day: 22,
         jeu: "Le film préféré",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "C’est le film préféré de l’un de tes collègues. Sauras-tu deviner de qui ?",
+        question: "C’est le film préféré de l’un de tes collègues. Sauras-tu deviner de qui ?",
         media: { type:"image", src:"jeux/jour-22-film.jpg" },
         answer: "", // à compléter
         video: ""
@@ -935,7 +935,7 @@
         day: 23,
         jeu: "Le look d’ado",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "Ce look d’ado appartient à l’un de tes collègues. Qui est-ce ?",
+        question: "Ce look d’ado appartient à l’un de tes collègues. Qui est-ce ?",
         media: { type:"image", src:"jeux/jour-23-ado.jpg" },
         answer: "", // à compléter
         video: ""
@@ -944,7 +944,7 @@
         day: 24,
         jeu: "La chanson préférée",
         indice: "", // phrase d'indice affichée en haut
-        anecdote: "Écoute cet extrait : c’est la chanson préférée de quel collègue ?",
+        question: "Écoute cet extrait : c’est la chanson préférée de quel collègue ?",
         media: { type:"audio", src:"jeux/jour-24-chanson.mp3" },
         answer: "", // à compléter
         video: ""
@@ -1051,7 +1051,7 @@
           modalTitle = $("modal-title"),
           indice = $("indice"),
           indiceBox = $("indiceBox"),
-          anecdote = $("anecdote"),
+          questionEl = $("question"),
           mediaJeu = $("mediaJeu"),
           answerSelect = $("answerSelect"),
           submitBtn = $("submit"),
@@ -1102,7 +1102,7 @@
       modalTitle.textContent = String(day).padStart(2,'0');
       indice.textContent = d.indice || "";
       indiceBox.style.display = d.indice ? "block" : "none";
-      anecdote.textContent = d.anecdote;
+      questionEl.textContent = d.question;
       buildOptions(d);
 
       // Média du jeu (avant réponse)
