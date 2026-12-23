@@ -389,6 +389,70 @@
     /* Petit style pour le message gagnant */
     .win-msg{ margin-top:8px; }
     .watch-tip{ margin-top:4px; font-style:italic; opacity:.85; }
+
+    /* ===== RÉVÉLATION FINALE (25 décembre) ===== */
+    .reveal-wrap{ display:none; text-align:center; margin-top:32px; }
+    .btn-reveal{
+      font-family:"Times New Roman", serif;
+      font-size:22px;
+      letter-spacing:.5px;
+      background:var(--card);
+      color:var(--modal);
+      border:none;
+      border-radius:999px;
+      padding:14px 34px;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      transition:background .2s ease, transform .2s ease;
+    }
+    .btn-reveal:hover{ background:var(--accent); transform:translateY(-2px); }
+
+    /* Case révélée : photo d'indice en fond + prénom */
+    .door.revealed{
+      background-color:var(--bg);
+      background-size:cover;
+      background-position:center;
+      box-shadow:inset 0 0 0 2px var(--o, var(--card)), var(--shadow);
+      animation:revealIn .6s ease both;
+    }
+    .door.revealed::after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(8,35,26,.92) 0%, rgba(8,35,26,.35) 55%, rgba(8,35,26,.1) 100%);
+      z-index:1;
+    }
+    .door.revealed .num{
+      position:absolute;
+      top:6px; left:10px;
+      font-size:24px;
+      color:var(--creme) !important;
+      text-shadow:0 1px 4px rgba(0,0,0,.6);
+    }
+    .door .who{
+      position:absolute;
+      left:10px; right:10px; bottom:6px;
+      z-index:2;
+      font-family:"Parisienne", cursive;
+      font-size:26px;
+      line-height:1.2;
+      color:var(--creme);
+      text-align:left;
+      text-shadow:0 1px 4px rgba(0,0,0,.6);
+    }
+    @keyframes revealIn{
+      from{ opacity:0; transform:rotateY(90deg); }
+      to{ opacity:1; transform:rotateY(0); }
+    }
+    /* Fenêtre en mode révélation : pas de liste ni d'image d'indice */
+    .modal.reveal .hint,
+    .modal.reveal .row,
+    .modal.reveal #indiceBox,
+    .modal.reveal #mediaJeu{ display:none !important; }
+    @media (max-width: 768px){
+      .door .who{ font-size:20px; }
+      .door.revealed .num{ font-size:20px; }
+      .btn-reveal{ width:100%; font-size:20px; }
+    }
     /* Anecdote affichée sous la vidéo de révélation (nouveau) */
     .revelation{ margin-top:14px; font-size:18px; line-height:1.6; color:var(--creme); }
 
@@ -645,6 +709,11 @@
     <div class="subtitle">Quelle case est à découvrir aujourd’hui ?</div>
 
     <div class="grid" id="grid"></div>
+
+    <!-- Bouton de révélation finale (visible à partir du 25 décembre, ou en mode test) -->
+    <div class="reveal-wrap" id="revealWrap">
+      <button class="btn-reveal" id="revealBtn">✨ Révélation finale</button>
+    </div>
   </div>
 
   <div class="toolbar">
@@ -1023,8 +1092,10 @@
         ? ORDRE.map(n => DAYS.find(x=>x.day===n) || { day:n })
         : [...DAYS].sort(()=> Math.random() - 0.5);
 
-      days.forEach(d=>{
+      days.forEach((d, i)=>{
         const opened = !!(state.opened[d.day] && state.opened[d.day].correct);
+        const full = DAYS.find(x=>x.day===d.day);
+        const showReveal = revealMode && full && full.answer;
         const door = el("button", {
           class:`door ${!isUnlocked(d.day)?'locked':''} ${opened?'opened':''}`,
           "data-day":d.day
@@ -1037,7 +1108,19 @@
           door.appendChild(el("img", {class:"icon", src: DAY_IMAGES[d.day], alt:""}));
         }
 
+        // Mode révélation : photo d'indice + prénom sur la case
+        if(showReveal){
+          door.classList.remove("locked");
+          door.classList.add("revealed");
+          if(full.media && full.media.type === "image" && full.media.src){
+            door.style.backgroundImage = `url("${encodePath(full.media.src)}")`;
+          }
+          door.appendChild(el("div", {class:"who", text: full.answer}));
+          door.style.animationDelay = (i * 70) + "ms";
+        }
+
         door.addEventListener("click", ()=>{
+          if(showReveal){ openReveal(d.day); return; }
           if(!isUnlocked(d.day)) return;
           if(!DAYS.find(x=>x.day===d.day)) return; // jour pas encore rempli
           openModal(d.day);
@@ -1100,6 +1183,7 @@
     }
 
     function openModal(day){
+      modalBox.classList.remove("reveal");
       currentDay = day;
       const d = DAYS.find(x=>x.day===day);
       modalTitle.textContent = String(day).padStart(2,'0');
@@ -1122,6 +1206,33 @@
 
       backdrop.style.display = "flex";
     }
+    // Fenêtre de révélation : prénom + vidéo + anecdote, sans jeu
+    function openReveal(day){
+      const d = DAYS.find(x=>x.day===day);
+      currentDay = day;
+      modalBox.classList.add("reveal");
+      modalTitle.textContent = String(day).padStart(2,'0');
+      questionEl.textContent = d.question || "";
+      mediaJeu.innerHTML = "";
+      result.className = "result ok";
+      result.innerHTML = `<div class="win-msg">C’était <strong>${d.answer}</strong> !</div>`;
+      mediaBox.innerHTML = "";
+      if(d.video){
+        if(d.video.trim().toLowerCase().endsWith('.mp4')){
+          mediaBox.innerHTML = `<video controls playsinline src="${encodePath(d.video)}"></video>`;
+          const vid = mediaBox.querySelector('video');
+          vid.play().catch(() => { vid.muted = true; vid.play().catch(()=>{}); });
+        } else {
+          mediaBox.innerHTML = `<iframe src="${d.video}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        }
+      }
+      if(d.revelation){
+        mediaBox.insertAdjacentHTML('beforeend', `<div class="revelation">${d.revelation}</div>`);
+      }
+      mediaBox.style.display = mediaBox.innerHTML ? "block" : "none";
+      backdrop.style.display = "flex";
+    }
+
     function closeModal(){
       backdrop.style.display = "none";
       picker.classList.remove("open");
@@ -1200,9 +1311,25 @@
         save(); renderGrid();
       }
     });
+    // Révélation finale
+    const REVEAL_DAY = 25;
+    let revealMode = false;
+    function updateRevealBtn(){
+      const visible = state.dev || (month===12 && date>=REVEAL_DAY);
+      $("revealWrap").style.display = visible ? "block" : "none";
+      $("revealBtn").textContent = revealMode ? "Revenir au calendrier" : "✨ Révélation finale";
+    }
+    $("revealBtn").addEventListener("click", ()=>{
+      revealMode = !revealMode;
+      renderGrid();
+      updateRevealBtn();
+      if(revealMode) celebrate();
+    });
+
     $("toggle-dev").addEventListener("click", ()=>{
       state.dev = !state.dev;
-      save(); renderGrid();
+      if(!state.dev) revealMode = false;
+      save(); renderGrid(); updateRevealBtn();
       $("toggle-dev").textContent = state.dev ? "Mode test (ON)" : "Mode test";
     });
 
@@ -1258,6 +1385,7 @@
           $('reset').style.display = 'none';
       }
       renderGrid();
+      updateRevealBtn();
     })();
   </script>
 </body>
