@@ -1014,12 +1014,12 @@
       },
       {
         day: 24,
-        jeu: "La chanson préférée",
-        indice: "", // phrase d'indice affichée en haut
-        question: "Écoute cet extrait : c’est la chanson préférée de quel collègue ?",
-        media: { type:"audio", src:"jeux/jour-24-chanson.mp3" },
-        answer: "", // à compléter
-        video: ""
+        jeu: "Qui est le bébé ?",
+        indice: "Mon premier se boit. Mon deuxième est le contraire de « vos ». Mon troisième est la femme du roi. Mon tout est mon prénom.", // phrase d'indice affichée en haut
+        question: "Elle a bien grandi depuis… et elle travaille désormais parmi nous ! Qui se cache derrière cet enfant ?",
+        media: { type:"image", src:"jour-24.jpg" },
+        answer: "Honorine", // à compléter
+        video: "video/jour-24.mp4"
       }
     ];
 
@@ -1095,7 +1095,7 @@
       days.forEach((d, i)=>{
         const opened = !!(state.opened[d.day] && state.opened[d.day].correct);
         const full = DAYS.find(x=>x.day===d.day);
-        const showReveal = revealMode && full && full.answer;
+        const showReveal = revealMode && full && full.answer && canReveal(d.day);
         const door = el("button", {
           class:`door ${!isUnlocked(d.day)?'locked':''} ${opened?'opened':''}`,
           "data-day":d.day
@@ -1312,8 +1312,16 @@
       }
     });
     // Révélation finale
-    const REVEAL_DAY = 25;
+    // Le 24 : bouton visible, cases 1 à 23 révélées (le 24 reste à jouer).
+    // À partir du 25 : les 24 cases sont révélées.
+    const REVEAL_DAY = 24;
     let revealMode = false;
+    function canReveal(day){
+      if(state.dev) return true;
+      if(month!==12) return false;
+      if(date>=25) return true;
+      return day < date;
+    }
     function updateRevealBtn(){
       const visible = state.dev || (month===12 && date>=REVEAL_DAY);
       $("revealWrap").style.display = visible ? "block" : "none";
